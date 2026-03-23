@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FMS · Panel Administrativo</title>
+  <link rel="icon" type="image/png" href="logo_solo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -408,20 +409,77 @@
     <!-- ── GALERÍA ── -->
     <div class="panel" id="panel-galeria">
       <div class="section-heading">
-        <h2>GESTIÓN DE GALERÍA</h2>
+        <h2>GESTIÓN DE IMÁGENES</h2>
+        <button class="save-btn" onclick="saveImages()">Guardar cambios</button>
       </div>
-      <div class="editor-card" style="max-width:560px">
-        <h3>REEMPLAZAR PLACEHOLDER</h3>
-        <p style="font-size:0.82rem;color:var(--silver);margin-bottom:1.5rem;line-height:1.7">
-          Para agregar fotos reales al sitio, reemplaza cada bloque <code style="color:var(--orange)">.gallery-placeholder</code> en <code style="color:var(--orange)">index.html</code> con una etiqueta <code style="color:var(--orange)">&lt;img&gt;</code> apuntando a tu archivo. Las imágenes deben estar en formato JPG/WebP y pesar menos de 300 KB para mantener buen rendimiento.
-        </p>
-        <div class="editor-field">
-          <label>URL de imagen (para probar)</label>
-          <input type="url" id="imgUrl" placeholder="https://ejemplo.com/foto.jpg" />
+      <p style="font-size:0.82rem;color:var(--silver);margin-bottom:2rem;line-height:1.7">
+        Pega URLs de imágenes (Google Drive en modo público, Imgur, etc.). Los cambios se guardan en Firestore y se reflejan en el sitio automáticamente.
+      </p>
+      <div class="editor-grid">
+        <div class="editor-card">
+          <h3>FOTO DE HISTORIA / NOSOTROS</h3>
+          <div class="editor-field">
+            <label>URL de imagen</label>
+            <input type="url" id="img_about" placeholder="https://..." oninput="previewField('img_about','prev_about')" />
+          </div>
+          <div id="prev_about" style="display:none;margin-top:0.75rem">
+            <img style="width:100%;max-height:180px;object-fit:cover;border-radius:4px" />
+          </div>
         </div>
-        <button class="save-btn" onclick="previewImg()">Vista previa</button>
-        <div id="imgPreview" style="margin-top:1rem;display:none">
-          <img id="imgPreviewEl" style="width:100%;border-radius:4px;max-height:240px;object-fit:cover" />
+        <div class="editor-card">
+          <h3>GALERÍA · IMAGEN 1</h3>
+          <div class="editor-field">
+            <label>URL de imagen</label>
+            <input type="url" id="img_g1" placeholder="https://..." oninput="previewField('img_g1','prev_g1')" />
+          </div>
+          <div class="editor-field"><label>Etiqueta</label><input type="text" id="lbl_g1" placeholder="Proceso de fundición" /></div>
+          <div id="prev_g1" style="display:none;margin-top:0.75rem">
+            <img style="width:100%;max-height:140px;object-fit:cover;border-radius:4px" />
+          </div>
+        </div>
+        <div class="editor-card">
+          <h3>GALERÍA · IMAGEN 2</h3>
+          <div class="editor-field">
+            <label>URL de imagen</label>
+            <input type="url" id="img_g2" placeholder="https://..." oninput="previewField('img_g2','prev_g2')" />
+          </div>
+          <div class="editor-field"><label>Etiqueta</label><input type="text" id="lbl_g2" placeholder="Maquinado CNC" /></div>
+          <div id="prev_g2" style="display:none;margin-top:0.75rem">
+            <img style="width:100%;max-height:140px;object-fit:cover;border-radius:4px" />
+          </div>
+        </div>
+        <div class="editor-card">
+          <h3>GALERÍA · IMAGEN 3</h3>
+          <div class="editor-field">
+            <label>URL de imagen</label>
+            <input type="url" id="img_g3" placeholder="https://..." oninput="previewField('img_g3','prev_g3')" />
+          </div>
+          <div class="editor-field"><label>Etiqueta</label><input type="text" id="lbl_g3" placeholder="Soldadura TIG" /></div>
+          <div id="prev_g3" style="display:none;margin-top:0.75rem">
+            <img style="width:100%;max-height:140px;object-fit:cover;border-radius:4px" />
+          </div>
+        </div>
+        <div class="editor-card">
+          <h3>GALERÍA · IMAGEN 4</h3>
+          <div class="editor-field">
+            <label>URL de imagen</label>
+            <input type="url" id="img_g4" placeholder="https://..." oninput="previewField('img_g4','prev_g4')" />
+          </div>
+          <div class="editor-field"><label>Etiqueta</label><input type="text" id="lbl_g4" placeholder="Control de calidad" /></div>
+          <div id="prev_g4" style="display:none;margin-top:0.75rem">
+            <img style="width:100%;max-height:140px;object-fit:cover;border-radius:4px" />
+          </div>
+        </div>
+        <div class="editor-card">
+          <h3>GALERÍA · IMAGEN 5</h3>
+          <div class="editor-field">
+            <label>URL de imagen</label>
+            <input type="url" id="img_g5" placeholder="https://..." oninput="previewField('img_g5','prev_g5')" />
+          </div>
+          <div class="editor-field"><label>Etiqueta</label><input type="text" id="lbl_g5" placeholder="Instalaciones" /></div>
+          <div id="prev_g5" style="display:none;margin-top:0.75rem">
+            <img style="width:100%;max-height:140px;object-fit:cover;border-radius:4px" />
+          </div>
         </div>
       </div>
     </div>
@@ -523,6 +581,7 @@
     document.getElementById('topbarTitle').textContent = (panelTitles[id] || id).toUpperCase();
     if (id === 'ajustes') calcStorage();
     if (id === 'contenido') loadContentFields();
+    if (id === 'galeria') loadImages();
     document.getElementById('sidebar').classList.remove('open');
   }
 
@@ -539,7 +598,7 @@
     script.type = 'module';
     script.textContent = `
       import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
-      import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+      import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
       const app = initializeApp({
         apiKey: "AIzaSyCn0bz1mP7JMmegPuQ4FX_m1ydE-SV8gIY",
@@ -552,7 +611,7 @@
 
       const db = getFirestore(app);
       window._db = db;
-      window._fsModule = { doc, updateDoc, deleteDoc, collection };
+      window._fsModule = { doc, updateDoc, deleteDoc, collection, getDoc, setDoc };
 
       // Escucha en tiempo real
       onSnapshot(collection(db, 'cotizaciones'), (snapshot) => {
@@ -697,12 +756,55 @@
     alert('✓ Cambios guardados.');
   }
 
-  // ─── GALLERY PREVIEW ───────────────────────────────────
-  function previewImg() {
-    const url = document.getElementById('imgUrl').value.trim();
-    if (!url) return;
-    document.getElementById('imgPreviewEl').src = url;
-    document.getElementById('imgPreview').style.display = 'block';
+  // ─── GALLERY ───────────────────────────────────────────
+  function previewField(inputId, previewId) {
+    const url = document.getElementById(inputId).value.trim();
+    const wrap = document.getElementById(previewId);
+    if (url) {
+      wrap.style.display = 'block';
+      wrap.querySelector('img').src = url;
+    } else {
+      wrap.style.display = 'none';
+    }
+  }
+
+  async function loadImages() {
+    if (!window._db) return;
+    const { doc, getDoc } = window._fsModule;
+    try {
+      const snap = await getDoc(doc(window._db, 'config', 'imagenes'));
+      if (!snap.exists()) return;
+      const d = snap.data();
+      const fields = ['about','g1','g2','g3','g4','g5'];
+      fields.forEach(k => {
+        const urlEl = document.getElementById('img_' + k);
+        const lblEl = document.getElementById('lbl_' + k);
+        if (urlEl && d['img_' + k]) {
+          urlEl.value = d['img_' + k];
+          previewField('img_' + k, 'prev_' + k);
+        }
+        if (lblEl && d['lbl_' + k]) lblEl.value = d['lbl_' + k];
+      });
+    } catch(e) { console.error(e); }
+  }
+
+  async function saveImages() {
+    if (!window._db) return alert('Sin conexión a Firestore.');
+    const { doc, setDoc } = window._fsModule;
+    const fields = ['about','g1','g2','g3','g4','g5'];
+    const data = {};
+    fields.forEach(k => {
+      const urlEl = document.getElementById('img_' + k);
+      const lblEl = document.getElementById('lbl_' + k);
+      if (urlEl) data['img_' + k] = urlEl.value.trim();
+      if (lblEl) data['lbl_' + k] = lblEl.value.trim();
+    });
+    try {
+      await setDoc(doc(window._db, 'config', 'imagenes'), data);
+      alert('✓ Imágenes guardadas. Se reflejan en el sitio de inmediato.');
+    } catch(e) {
+      alert('Error al guardar: ' + e.message);
+    }
   }
 
   // ─── SETTINGS ──────────────────────────────────────────
